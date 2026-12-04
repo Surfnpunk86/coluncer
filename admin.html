@@ -358,7 +358,7 @@ table.sales .num{text-align:right;font-weight:700;white-space:nowrap}
     <div class="field" id="promoField">
       <label>Precio promo manual (COP) <span style="font-weight:500;color:var(--mut,#6E707A)">— opcional</span></label>
       <input type="number" id="fPromo" placeholder="Ej: 299000" min="0">
-      <small id="promoHint" style="display:block;margin-top:6px;color:#6E707A;line-height:1.4">Es el precio final que paga el cliente. Si lo llenas, se ignora el % y la foto muestra "PROMO". Déjalo vacío para usar el %.</small>
+      <small id="promoHint" style="display:block;margin-top:6px;color:#6E707A;line-height:1.4">Es el precio final que paga el cliente. Si lo llenas, se ignora el % y la foto muestra "COLUNCER NAVIDAD". Déjalo vacío para usar el %.</small>
     </div>
     <div class="field">
       <label>Insignia (opcional)</label>
@@ -755,7 +755,7 @@ function renderGrid(){
         <span class="meta">${p.by} · ${p.cat}</span>
         <div class="pricerow">
           <span class="price">${copFmt(dp)}</span>
-          ${hasDisc?`<span class="old">${copFmt(p.price)}</span>`:""}${hasPromo(p)?`<span class="old" style="color:#B0278F;font-weight:800;text-decoration:none">PROMO</span>`:""}
+          ${hasDisc?`<span class="old">${copFmt(p.price)}</span>`:""}${hasPromo(p)?`<span class="old" style="color:#C0172B;font-weight:800;text-decoration:none">COLUNCER NAVIDAD</span>`:""}
         </div>
         <div class="actions">
           <button class="edit" data-edit="${p.id}">Editar</button>
@@ -812,8 +812,8 @@ function syncPromoUI(){
   const h = document.getElementById("promoHint");
   h.style.color = (promo > 0 && !on) ? "#C0392B" : "#6E707A";
   h.textContent = (promo > 0 && !on) ? "El precio promo debe ser menor que el precio normal; mientras tanto se usa el %." :
-    on ? "Promo activa: el cliente paga este valor, el % queda anulado y la foto muestra \"PROMO\"." :
-    "Es el precio final que paga el cliente. Si lo llenas, se ignora el % y la foto muestra \"PROMO\". Déjalo vacío para usar el %.";
+    on ? "Promo activa: el cliente paga este valor, el % queda anulado y la foto muestra \"COLUNCER NAVIDAD\"." :
+    "Es el precio final que paga el cliente. Si lo llenas, se ignora el % y la foto muestra \"COLUNCER NAVIDAD\". Déjalo vacío para usar el %.";
 }
 ["fPrice","fPromo"].forEach(id => document.getElementById(id).addEventListener("input", syncPromoUI));
 function closeEditor(){ moverlay.classList.remove("on"); editor.classList.remove("on"); }

@@ -32,8 +32,8 @@ function copFmt(n){ return "$" + Math.round(n).toLocaleString("es-CO"); }
 /* Precio promo manual (promo): si es mayor que 0 y menor que el precio, reemplaza al descuento en %. */
 function hasPromo(p){ return +p.promo > 0 && +p.promo < +p.price; }
 function discPrice(p){ return hasPromo(p) ? Math.round(+p.promo) : Math.round(p.price * (1 - (p.discount||0)/100)); }
-/* Texto de la etiqueta sobre la foto: "PROMO" si hay precio manual; si no, el porcentaje */
-function discTag(p){ return hasPromo(p) ? "PROMO" : "-" + p.discount + "%"; }
+/* Texto de la etiqueta sobre la foto: "COLUNCER NAVIDAD" si hay precio manual; si no, el porcentaje */
+function discTag(p){ return hasPromo(p) ? "COLUNCER NAVIDAD" : "-" + p.discount + "%"; }
 
 /* Carga el catálogo siguiendo el orden descrito arriba. Siempre devuelve un array. */
 async function loadProducts(){
