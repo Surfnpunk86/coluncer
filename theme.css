@@ -108,7 +108,7 @@ html.tj .rvx{opacity:0;transform:translateY(46px) scale(.985);filter:blur(8px);
   transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1);
   transition-delay:var(--td,0s);will-change:transform,opacity}
 html.tj .rvx.in{opacity:1;transform:none;filter:none}
-.hero .hg{transform:translateY(calc(var(--hp,0) * -40px)) scale(calc(1 - var(--hp,0) * .06));opacity:calc(1 - var(--hp,0) * .9);transform-origin:center top}
+.hero .hg>div:not(.hform){transform:translateY(calc(var(--hp,0) * -40px)) scale(calc(1 - var(--hp,0) * .06));opacity:calc(1 - var(--hp,0) * .9);transform-origin:center top}
 
 /* ---------- Páginas secundarias (tienda, gracias, admin) ---------- */
 body.t-app header{box-shadow:none!important}
@@ -120,5 +120,5 @@ body.t-gracias h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:700;letter-spac
 /* ---------- Accesibilidad: sin movimiento ---------- */
 @media(prefers-reduced-motion:reduce){
   html.tj .rvx{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
-  .hero .hg{transform:none!important;opacity:1!important}
+  .hero .hg>div:not(.hform){transform:none!important;opacity:1!important}
 }

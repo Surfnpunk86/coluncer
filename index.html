@@ -92,6 +92,14 @@ button{cursor:pointer;font-family:inherit}
 .lime{color:var(--L)}
 @keyframes up{to{transform:none}}
 .hlead{max-width:480px;margin-top:22px;font-size:1.06rem;color:rgba(255,255,255,.86);opacity:0;animation:fi .7s .55s forwards}
+.hform{opacity:0;animation:fi .7s .6s forwards}
+@media(min-width:1000px){
+  .hero .hg{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"info form" "stats form";justify-items:stretch;align-items:center;column-gap:48px}
+  .hero .hg>div:first-child{grid-area:info}
+  .hero .hg>.hvis{grid-area:stats;max-width:none}
+  .hero .hg>.hform{grid-area:form;align-self:start;margin-top:10px}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,5rem)}
+}
 .hcta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px;opacity:0;animation:fi .7s .7s forwards}
 @keyframes fi{to{opacity:1}}
 .ends{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:34px;opacity:0;animation:fi .7s .85s forwards}
@@ -486,6 +494,30 @@ button{cursor:pointer;font-family:inherit}
         <div class="hvc c1"><div class="k">98%</div><div class="v">Cumplimiento en entregas</div></div>
         <div class="hvc c2"><div class="k">2</div><div class="v">Puertos: Barranquilla &amp; Cartagena</div></div>
         <div class="hvc c3"><div class="k">&lt;1h</div><div class="v">Respuesta garantizada</div></div>
+      </div>
+      <div class="cbox hform">
+        <h3>Solicita tu cotización</h3>
+        <p class="cs">Completa el formulario y te contactamos de inmediato por WhatsApp.</p>
+        <div class="fl"><label>Nombre o empresa</label><input id="hNom" type="text" placeholder="Ej. Distribuidora Caribe S.A.S."></div>
+        <div class="fl">
+          <label>Servicio de interés</label>
+          <select id="hSrv">
+            <option value="" disabled selected>Selecciona un servicio…</option>
+            <option>Almacenamiento inteligente</option>
+            <option>Logística internacional</option>
+            <option>Control y seguridad en origen</option>
+            <option>Soluciones de embalaje</option>
+            <option>E-commerce y distribución</option>
+            <option>Última milla</option>
+            <option>Servicio integral (varios)</option>
+          </select>
+        </div>
+        <div class="fl"><label>¿Qué necesitas mover?</label><textarea id="hMsg" placeholder="Cuéntanos sobre tu producto, volumen, origen y destino…"></textarea></div>
+        <button class="btn btn-lime" id="hSendBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-10.3 18l-1.7 6 6.2-1.6A12 12 0 1 0 12 0z"/></svg>
+          Enviar cotización por WhatsApp
+        </button>
+        <p class="cnote">Al enviar, se abrirá WhatsApp con tu solicitud. Respondemos en menos de 1 hora.</p>
       </div>
     </div>
   </div>
@@ -1015,16 +1047,18 @@ document.querySelectorAll(".watrig").forEach(el=>{
 });
 
 /* ---- Contact form ---- */
-document.getElementById("sendBtn").onclick=()=>{
-  const n=document.getElementById("fNom").value.trim();
-  const s=document.getElementById("fSrv").value;
-  const m=document.getElementById("fMsg").value.trim();
-  let t=`¡Hola COLUNCER! 👋\n\nSoy ${n||"un cliente"}.`;
-  if(s)t+=`\n\nServicio de interés: ${s}.`;
-  if(m)t+=`\n\nDetalle: ${m}`;
-  t+=`\n\nQuedo atento a su respuesta.`;
-  window.open(waUrl(t),"_blank");
-};
+[["sendBtn","fNom","fSrv","fMsg"],["hSendBtn","hNom","hSrv","hMsg"]].forEach(([btn,nom,srv,msg])=>{
+  document.getElementById(btn).onclick=()=>{
+    const n=document.getElementById(nom).value.trim();
+    const s=document.getElementById(srv).value;
+    const m=document.getElementById(msg).value.trim();
+    let t=`¡Hola COLUNCER! 👋\n\nSoy ${n||"un cliente"}.`;
+    if(s)t+=`\n\nServicio de interés: ${s}.`;
+    if(m)t+=`\n\nDetalle: ${m}`;
+    t+=`\n\nQuedo atento a su respuesta.`;
+    window.open(waUrl(t),"_blank");
+  };
+});
 
 /* ---- Nav scroll ---- */
 const nav=document.getElementById("nav");
